@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="대변 현황"><title>대변 현황</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fffefb;--ink:#17223d;--sub:#5f6779;--line:#e3dfd4;--navy:#1d3a63;--bar:#b9c5d6;--bad:#b3261e;--good:#1f7a4d;--gold:#9a7434}
+@media(prefers-color-scheme:dark){:root{--bg:#101319;--card:#191d26;--ink:#eceae4;--sub:#a0a7b6;--line:#2c323f;--navy:#8fb2e6;--bar:#3f4c63;--bad:#ff8f85;--good:#6fcf9b;--gold:#d6ae6a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1120px;margin:0 auto;padding:20px 20px 60px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0}#at{color:var(--sub);font-size:14px}#old{color:var(--bad);font-weight:600;font-size:14px}
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.nums>div{padding:16px 18px;border-left:1px solid var(--line)}.nums>div:first-child{border-left:0}
+.nums span{display:block;color:var(--sub);font-size:14px}.nums b{font-size:32px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.nums b small{font-size:15px;font-weight:500;margin-left:2px}.nums em{font-style:normal;font-size:14px;color:var(--sub)}
+.up{color:var(--good)!important}.dn{color:var(--bad)!important}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}.g>div{display:grid;gap:14px;min-width:0}
+h2{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}h2 i{font-style:normal;color:var(--gold)}h2 u{margin-left:auto;text-decoration:none;color:var(--sub);font-weight:400;font-size:13px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}li .n{flex:1;min-width:0;overflow-wrap:anywhere}li .n small{display:block;color:var(--sub);font-size:14px}li .r{flex:none;color:var(--sub);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}li .r b{color:var(--ink);font-size:16px}li time{flex:none;width:44px;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;align-self:center}a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--bar)}
+.none{color:var(--sub);margin:4px 0}.more{width:100%;min-height:44px;margin-top:6px;border:0;border-top:1px solid var(--line);background:none;color:var(--navy);font:inherit;font-size:15px;cursor:pointer}
+input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0}
+.ch{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:132px;margin-top:8px}.ch div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}.ch p{width:100%;max-width:44px;margin:3px 0 5px;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px}.ch div:last-child p{background:var(--navy)}.ch div:last-child{color:var(--ink);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#msg{padding:60px 0;color:var(--sub)}
+@media(max-width:760px){.w{padding:16px 16px 48px}.nums{grid-template-columns:1fr 1fr}.nums>div:nth-child(3){border-left:0}.nums>div:nth-child(n+3){border-top:1px solid var(--line)}.nums>div{padding:12px 14px}.nums b{font-size:27px}.g{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="w"><header><h1>대변 현황</h1><span id="at"></span><span id="old"></span></header><div id="app"><p id="msg">불러오는 중입니다.</p></div></div>
+<script>
+const DATA=/*DATA*/null/*END*/;
+let D=null,cur='',q='',open={};const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),N=n=>n==null?'-':Number(n).toLocaleString('ko-KR');
+const md=d=>Number(d.slice(5,7))+'/'+Number(d.slice(8,10));
+function list(key,rows,n,none){if(!rows.length)return `<p class="none">${none}</p>`;const all=open[key]||rows.length<=n+2;return `<ul>${(all?rows:rows.slice(0,n)).join('')}</ul>`+(all?'':`<button class="more" data-more="${key}">${rows.length-n}개 더 보기</button>`)}
+function draw(){
+  const B=D.blogs.filter(b=>!cur||b.id===cur),on=x=>!cur||x.blog===cur,by=Object.fromEntries(D.blogs.map(b=>[b.id,b])),dot=id=>`<span class="dot" style="background:${E(by[id]?.color||'#999')}" title="${E(by[id]?.name||'')}"></span>`,nm=id=>cur?'':E(by[id]?.name||'');
+  const sum=f=>{const v=B.map(f).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null},cmp=(a,b,w)=>a==null||b==null?'':`<em class="${a>b?'up':a<b?'dn':''}">${w} ${N(b)}</em>`;
+  const vt=sum(b=>b.visit.today),vs=sum(b=>b.visit.sameTime),sn=sum(b=>b.seen.at(-1)?.[1]),sy=sum(b=>b.seen.at(-2)?.[1]),pub=D.pub.filter(on),nx=D.next.list.filter(on),ct=sum(b=>b.cite?.n),cp=sum(b=>b.cite?.plus);
+  const core=D.core.filter(on),drop=core.filter(x=>!x.seen).sort((a,b)=>b.drop.localeCompare(a.drop)),seen=core.filter(x=>x.seen).sort((a,b)=>(a.r??99)-(b.r??99)),err=D.jobs.filter(j=>j.state==='error'&&on(j)),mk=D.jobs.filter(j=>j.state!=='error'&&on(j));
+  const days=[...new Set(B.flatMap(b=>b.visit.days.map(x=>x[0])))].sort().slice(-7),dv=days.map(d=>B.reduce((s,b)=>s+(b.visit.days.find(x=>x[0]===d)?.[1]??0),0)),mx=Math.max(1,...dv);
+  const kws=B.flatMap(b=>b.kws.map(k=>({...k,blog:b.id}))).filter(k=>!q||k.k.replace(/\s/g,'').includes(q.replace(/\s/g,''))).sort((a,b)=>(b.v??0)-(a.v??0));
+  $('#app').innerHTML=`<nav class="tabs" aria-label="블로그">${[{id:'',name:'전체'},...D.blogs].map(b=>`<button data-b="${E(b.id)}" aria-pressed="${b.id===cur}">${E(b.name)}</button>`).join('')}</nav>
+<div class="nums"><div><span>오늘 방문자</span><b>${N(vt)}<small>명</small></b><br>${cmp(vt,vs,'어제 이 시각')}</div><div><span>첫 화면에 보인 키워드</span><b>${N(sn)}<small>개</small></b><br>${cmp(sn,sy,'어제')}</div><div><span>오늘 발행</span><b>${pub.length}<small>편</small></b><br><em>${md(D.next.day)} 예약 ${nx.length}편</em></div><div><span>AI 브리핑 인용</span><b>${N(ct)}<small>회</small></b><br>${cp==null?'':`<em>전날보다 ${cp>=0?'+':''}${N(cp)}</em>`}</div></div>
+<div class="g"><div>
+${err.length?`<section><h2>글 만들기 멈춤 <i>${err.length}</i></h2>${list('err',err.map(j=>`<li><time>${E(j.at)}</time>${dot(j.blog)}<span class="n">${E(j.name)}</span></li>`),5,'')}</section>`:''}
+<section><h2>오늘 첫 화면에서 빠진 키워드 <i>${drop.length}</i><u>모니터링 키워드</u></h2>${list('drop',drop.map(x=>`<li>${dot(x.blog)}<span class="n">${E(x.k)}</span><span class="r">${x.p?`어제 ${x.p}위, `:''}${E(x.drop)} 빠짐</span></li>`),6,'오늘 빠진 키워드가 없습니다.')}</section>
+<section><h2>지금 보이는 모니터링 키워드 <i>${seen.length}</i></h2>${list('seen',seen.map(x=>`<li>${dot(x.blog)}<span class="n">${E(x.k)}</span><span class="r">${x.p&&x.r&&x.p!==x.r?`<span class="${x.r<x.p?'up':'dn'}">어제 ${x.p}위</span> `:''}<b>${x.r?x.r+'위':'보임'}</b></span></li>`),8,'지금 보이는 모니터링 키워드가 없습니다.')}</section>
+</div><div>
+<section><h2>하루 방문자 <u>최근 7일, 오늘은 지금까지</u></h2><div class="ch">${days.map((d,i)=>`<div>${N(dv[i])}<p style="height:${Math.round(dv[i]/mx*82)}px"></p>${d===D.day?'오늘':md(d)}</div>`).join('')}</div></section>
+<section><h2>오늘 발행한 글 <i>${pub.length}</i></h2>${list('pub',pub.map(p=>`<li><time>${E(p.at)}</time>${dot(p.blog)}<span class="n">${p.u?`<a href="${E(p.u)}" target="_blank" rel="noopener noreferrer">${E(p.t)}</a>`:E(p.t)}</span></li>`),5,'오늘 발행한 글이 없습니다.')}</section>
+<section><h2>${md(D.next.day)} 예약된 글 <i>${nx.length}</i></h2>${list('nx',nx.map(p=>`<li><time>${E(p.at)}</time>${dot(p.blog)}<span class="n">${E(p.k)}</span></li>`),8,'예약된 글이 없습니다.')}</section>
+<section><h2>만드는 중 <i>${mk.length}</i></h2>${list('mk',mk.map(j=>`<li>${dot(j.blog)}<span class="n">${E(j.name)}</span><span class="r">${j.state==='running'?'만드는 중':'차례 기다림'}</span></li>`),5,'지금 만드는 글이 없습니다.')}</section>
+</div></div>
+<section style="margin-top:14px"><h2>첫 화면에 보인 모든 키워드 <i id="kn">${kws.length}</i><u>검색 많은 순</u></h2><input type="search" id="q" placeholder="키워드 찾기" aria-label="키워드 찾기" value="${E(q)}">${list('kws',kws.map(k=>`<li>${dot(k.blog)}<span class="n">${E(k.k)}</span><span class="r">월 ${N(k.v)}</span><span class="r" style="width:48px"><b>${k.r?k.r+'위':'보임'}</b></span></li>`),q?200:10,'맞는 키워드가 없습니다.')}</section>`;
+  $('#at').textContent=D.at.slice(5).replace('-','/')+' 기준';$('#old').textContent=Date.now()-D.ts>72e5?'두 시간 넘게 새로 오지 않았습니다. 회사 맥 미니를 확인하세요.':'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]'),m=e.target.closest('[data-more]');if(b){cur=b.dataset.b;open={};draw();document.querySelector(`[data-b="${cur}"]`).focus({preventScroll:true})}if(m){open[m.dataset.more]=true;draw()}});
+document.addEventListener('input',e=>{if(e.target.id!=='q'||e.isComposing)return;find(e.target)});document.addEventListener('compositionend',e=>{if(e.target.id==='q')find(e.target)});
+function find(t){q=t.value.trim();const p=t.selectionStart;draw();const i=$('#q');i.focus();i.setSelectionRange(p,p)}
+// 주소로 열 때: 잠근 자료를 받아 주소 끝의 열쇠로 푼다. 열쇠는 서버로 가지 않는다
+async function load(){
+  if(DATA){D=DATA;return draw()}
+  try{let k=location.hash.slice(1);try{if(k)localStorage.setItem('k',k);else k=localStorage.getItem('k')||''}catch{}
+    if(!k){$('#msg')&&($('#msg').textContent='열쇠가 든 전체 주소로 열어 주세요.');return}
+    const r=await fetch('data.bin?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer()),raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));
+    const n=JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text());if(!D||n.ts!==D.ts){D=n;if(document.activeElement?.id!=='q')draw()}else draw();
+  }catch(e){if(!D&&$('#msg'))$('#msg').textContent='현황을 열지 못했습니다. 인터넷과 주소를 확인해 주세요.'}
+}
+load();if(!DATA){setInterval(load,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
+</script></body></html>
